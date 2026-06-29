@@ -10,6 +10,7 @@ from app.core.exceptions import UnauthorizedException
 from app.db.session import SessionLocal
 from app.models.user import User
 from app.services.auth import AuthService
+from app.services.brokers import BrokerConnectionService
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl=f"{settings.API_V1_PREFIX}/auth/login")
 
@@ -24,6 +25,12 @@ def get_db() -> Generator[Session, None, None]:
 
 def get_auth_service(db: Session = Depends(get_db)) -> AuthService:
     return AuthService(db)
+
+
+def get_broker_connection_service(
+    db: Session = Depends(get_db),
+) -> BrokerConnectionService:
+    return BrokerConnectionService(db)
 
 
 def get_current_user(

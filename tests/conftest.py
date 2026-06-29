@@ -9,6 +9,7 @@ from sqlalchemy.pool import StaticPool
 from app.api.deps import get_db
 from app.db.base import Base
 from app.main import app
+from app.models.broker import Broker, BrokerSession  # noqa: F401
 from app.models.user import User  # noqa: F401
 
 engine = create_engine(

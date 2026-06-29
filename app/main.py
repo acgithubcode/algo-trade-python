@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import api_router
 from app.api.v1.auth import router as auth_router
+from app.api.v1.brokers import router as brokers_router
 from app.core.config import settings
 from app.core.exception_handlers import register_exception_handlers
 
@@ -24,6 +25,7 @@ def create_app() -> FastAPI:
 
     app.include_router(api_router, prefix=settings.API_V1_PREFIX)
     app.include_router(auth_router, prefix="/auth", tags=["auth"])
+    app.include_router(brokers_router, prefix="/brokers", tags=["brokers"])
     return app
 
 
