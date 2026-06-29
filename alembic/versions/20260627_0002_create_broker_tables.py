@@ -9,17 +9,26 @@ from collections.abc import Sequence
 
 from alembic import op
 import sqlalchemy as sa
+from sqlalchemy.dialects import postgresql
 
 revision: str = "20260627_0002"
 down_revision: str | None = "20260626_0001"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
-supported_broker = sa.Enum("ZERODHA", "UPSTOX", name="supported_broker")
+supported_broker = postgresql.ENUM(
+    "ZERODHA",
+    "UPSTOX",
+    name="supported_broker",
+    create_type=False,
+)
 
 
 def upgrade() -> None:
-    supported_broker.create(op.get_bind(), checkfirst=True)
+    postgresql.ENUM("ZERODHA", "UPSTOX", name="supported_broker").create(
+        op.get_bind(),
+        checkfirst=True,
+    )
     op.create_table(
         "brokers",
         sa.Column("id", sa.Integer(), nullable=False),
@@ -98,4 +107,7 @@ def downgrade() -> None:
     op.drop_index(op.f("ix_brokers_name"), table_name="brokers")
     op.drop_index(op.f("ix_brokers_id"), table_name="brokers")
     op.drop_table("brokers")
-    supported_broker.drop(op.get_bind(), checkfirst=True)
+    postgresql.ENUM("ZERODHA", "UPSTOX", name="supported_broker").drop(
+        op.get_bind(),
+        checkfirst=True,
+    )
