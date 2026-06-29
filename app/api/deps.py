@@ -11,6 +11,8 @@ from app.db.session import SessionLocal
 from app.models.user import User
 from app.services.auth import AuthService
 from app.services.brokers import BrokerConnectionService
+from app.services.market import MarketService
+from app.services.market_data import MockMarketDataProvider
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl=f"{settings.API_V1_PREFIX}/auth/login")
 
@@ -31,6 +33,10 @@ def get_broker_connection_service(
     db: Session = Depends(get_db),
 ) -> BrokerConnectionService:
     return BrokerConnectionService(db)
+
+
+def get_market_service(db: Session = Depends(get_db)) -> MarketService:
+    return MarketService(db=db, market_data_provider=MockMarketDataProvider())
 
 
 def get_current_user(

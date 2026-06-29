@@ -18,6 +18,11 @@ class BadRequestException(AppException):
         super().__init__(detail=detail, status_code=status.HTTP_400_BAD_REQUEST)
 
 
+class NotFoundException(AppException):
+    def __init__(self, detail: str = "Not found") -> None:
+        super().__init__(detail=detail, status_code=status.HTTP_404_NOT_FOUND)
+
+
 class UnauthorizedException(AppException):
     def __init__(self, detail: str = "Not authenticated") -> None:
         super().__init__(
